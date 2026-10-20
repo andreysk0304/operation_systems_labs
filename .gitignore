@@ -12,3 +12,5 @@ compile_commands.json
 *.so
 *.dylib
 *.exe
+build-*/
+.local-backup/

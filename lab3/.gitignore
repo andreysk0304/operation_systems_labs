@@ -1,0 +1,6 @@
+.idea/
+cmake-build-*/
+build/
+build-release/
+lab3
+.DS_Store
