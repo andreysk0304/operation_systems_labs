@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(osi_lab6_8 C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+find_path(ZMQ_INCLUDE_DIR zmq.h HINTS /opt/homebrew/include)
+find_library(ZMQ_LIBRARY zmq HINTS /opt/homebrew/lib)
+if(NOT ZMQ_INCLUDE_DIR OR NOT ZMQ_LIBRARY)
+    if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+        message(FATAL_ERROR "lab6_8 requires ZeroMQ (libzmq)")
+    endif()
+    message(STATUS "lab6_8 requires ZeroMQ (libzmq), target skipped")
+    return()
+endif()
+
+add_executable(lab6_8 main.c worker.c messages.c)
+target_include_directories(lab6_8 PRIVATE "${ZMQ_INCLUDE_DIR}")
+target_link_libraries(lab6_8 PRIVATE "${ZMQ_LIBRARY}")
